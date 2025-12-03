@@ -10,8 +10,11 @@ export interface Repository {
   id: number;
   name: string;
   full_name: string;
-  description: string;
-  // Add more repository fields as needed
+  description: string | null;        // Can be null
+  html_url: string;                  // Link to GitHub repo
+  stargazers_count: number;          // Stars count
+  language: string | null;           // Primary language (can be null)
+  updated_at: string;                // Last updated (ISO 8601 date string)
 }
 
 // GitHub API response type
@@ -42,4 +45,35 @@ export interface SearchState {
   loading: boolean;
   error: string | null;
   user: GitHubUser | null;
+}
+
+// ===== AUTH TYPES =====
+
+export interface AuthUser {
+  id: number;
+  login: string;
+  avatar_url: string;
+  name: string | null;
+  email: string | null;
+}
+
+export interface AuthState {
+  user: AuthUser | null;
+  accessToken: string | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  error: string | null;
+}
+
+export class AuthError extends Error {
+  constructor(public code: string, message: string) {
+    super(message);
+    this.name = 'AuthError';
+  }
+}
+
+export interface OAuthTokenResponse {
+  access_token: string;
+  token_type: string;
+  scope: string;
 }

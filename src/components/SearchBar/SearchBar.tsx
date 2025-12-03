@@ -1,6 +1,6 @@
 import { useState, FormEvent } from 'react';
 import { TextField, Button, Box, InputAdornment, Typography } from '@mui/material';
-import { Search as SearchIcon } from '@mui/icons-material';
+import { SearchIcon } from '@/components/icons';
 
 interface SearchBarProps {
   onSearch: (username: string) => void;
@@ -71,7 +71,14 @@ export default function SearchBar({ onSearch, loading = false, error = null }: S
         type="submit"
         variant="contained"
         disabled={loading || !username.trim()}
-        sx={{ minWidth: 100, px: 3 }}
+        sx={{
+          minWidth: 100,
+          px: 3,
+          '&.Mui-disabled': {
+            bgcolor: '#60abff',
+            color: '#ffffff',
+          }
+        }}
       >
         {loading ? 'Searching...' : 'Search'}
       </Button>
