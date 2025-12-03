@@ -1,10 +1,13 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { AuthProvider } from '@/contexts/AuthContext';
 import { ThemeProvider } from '../../contexts/ThemeContext';
-import Dashboard from './Dashboard';
+import PublicSearch from './PublicSearch';
 import * as githubApi from '@/services/api/githubApi';
 import { GitHubApiError } from '@types';
+
+vi.mock('@/services/api/authApi');
 
 vi.mock('@/services/api/githubApi', () => ({
   fetchGitHubUser: vi.fn(),
@@ -31,16 +34,18 @@ const mockUser = {
   created_at: '2011-01-25T18:44:36Z',
 };
 
-describe('Dashboard', () => {
+describe('PublicSearch', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
   it('renders dashboard with search bar', () => {
     render(
-      <ThemeProvider>
-        <Dashboard />
-      </ThemeProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <PublicSearch />
+        </ThemeProvider>
+      </AuthProvider>
     );
 
     expect(screen.getByText('devfinder')).toBeInTheDocument();
@@ -51,9 +56,11 @@ describe('Dashboard', () => {
     vi.mocked(githubApi.fetchGitHubUser).mockResolvedValueOnce(mockUser);
 
     render(
-      <ThemeProvider>
-        <Dashboard />
-      </ThemeProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <PublicSearch />
+        </ThemeProvider>
+      </AuthProvider>
     );
 
     const input = screen.getByPlaceholderText(/search github username/i);
@@ -76,9 +83,11 @@ describe('Dashboard', () => {
     );
 
     render(
-      <ThemeProvider>
-        <Dashboard />
-      </ThemeProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <PublicSearch />
+        </ThemeProvider>
+      </AuthProvider>
     );
 
     const input = screen.getByPlaceholderText(/search github username/i);
@@ -98,9 +107,11 @@ describe('Dashboard', () => {
     );
 
     render(
-      <ThemeProvider>
-        <Dashboard />
-      </ThemeProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <PublicSearch />
+        </ThemeProvider>
+      </AuthProvider>
     );
 
     const input = screen.getByPlaceholderText(/search github username/i);
@@ -122,9 +133,11 @@ describe('Dashboard', () => {
       .mockResolvedValueOnce({ ...mockUser, login: 'anotheruser', name: 'Another User' });
 
     render(
-      <ThemeProvider>
-        <Dashboard />
-      </ThemeProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <PublicSearch />
+        </ThemeProvider>
+      </AuthProvider>
     );
 
     const input = screen.getByPlaceholderText(/search github username/i);

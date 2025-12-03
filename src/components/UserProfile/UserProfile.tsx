@@ -1,5 +1,5 @@
 import { Card, CardContent, Avatar, Typography, Box, Link } from '@mui/material';
-import { LocationOn, Link as LinkIcon } from '@mui/icons-material';
+import { PinIcon, UrlIcon } from '@/components/icons';
 import { GitHubUser } from '@types';
 import { formatJoinDate } from '@/services/api/githubApi';
 
@@ -50,14 +50,14 @@ export default function UserProfile({ user }: UserProfileProps) {
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
               {user.location && (
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  <LocationOn fontSize="small" color="action" />
+                  <PinIcon fontSize="small" color="action" />
                   <Typography variant="body2">{user.location}</Typography>
                 </Box>
               )}
 
               {user.blog && (
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  <LinkIcon fontSize="small" color="action" />
+                  <UrlIcon fontSize="small" color="action" />
                   <Link
                     href={user.blog.startsWith('http') ? user.blog : `https://${user.blog}`}
                     target="_blank"

@@ -1,5 +1,5 @@
 import { IconButton, Tooltip } from '@mui/material';
-import { Brightness4, Brightness7 } from '@mui/icons-material';
+import { MoonIcon, SunIcon } from '@/components/icons';
 import { useThemeMode } from '../../contexts/ThemeContext';
 
 export default function ThemeToggle() {
@@ -12,7 +12,7 @@ export default function ThemeToggle() {
         color="inherit"
         aria-label={`Switch to ${mode === 'light' ? 'dark' : 'light'} mode`}
       >
-        {mode === 'light' ? <Brightness4 /> : <Brightness7 />}
+        {mode === 'light' ? <MoonIcon /> : <SunIcon />}
       </IconButton>
     </Tooltip>
   );
