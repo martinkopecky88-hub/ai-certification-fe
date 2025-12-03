@@ -43,7 +43,7 @@ export default function PublicSearch() {
       }}
     >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
-        <Typography variant="h2" component="h1">
+        <Typography variant="h1" component="h1">
           devfinder
         </Typography>
         <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
